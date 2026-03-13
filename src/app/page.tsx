@@ -1,65 +1,114 @@
-import Image from "next/image";
+// src/app/page.tsx
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="min-h-screen bg-zinc-900 text-zinc-100 font-sans">
+      {/* Navbar */}
+      <nav className="flex justify-between items-center p-6 border-b border-zinc-800">
+        <h1 className="text-2xl font-bold text-white">Vache Noire Services</h1>
+        <div className="space-x-6">
+          <Link href="#services" className="hover:text-sky-400 transition">
+            Services
+          </Link>
+          <Link
+            href="/order"
+            className="bg-white text-black px-4 py-2 rounded font-semibold hover:bg-gray-200 transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
+            Order Now
+          </Link>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="flex flex-col items-center justify-center text-center py-20 px-4">
+        <h2 className="text-5xl font-extrabold mb-4">
+          Professional Game Boosting
+        </h2>
+        <p className="text-zinc-400 text-xl max-w-2xl mb-8">
+          Fast, Safe, and Trusted. Specializing in Honkai Star Rail, Genshin
+          Impact, and Zenless Zone Zero.
+        </p>
+        <Link
+          href="/order"
+          className="bg-sky-600 hover:bg-sky-700 text-white px-8 py-3 rounded-lg text-lg font-semibold transition"
+        >
+          Get a Quote
+        </Link>
+      </section>
+
+      {/* Services Grid */}
+      <section id="services" className="max-w-6xl mx-auto px-4 py-16">
+        <h3 className="text-3xl font-bold mb-8 text-center">Our Games</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Card 1 */}
+          <div className="bg-zinc-800 border border-zinc-700 rounded-xl p-6 hover:border-sky-500 transition duration-300">
+            <div className="h-32 bg-zinc-700 rounded mb-4 flex items-center justify-center text-zinc-400">
+              Game Image
+            </div>
+            <h4 className="text-xl font-bold mb-2">Honkai Star Rail</h4>
+            <p className="text-zinc-400 text-sm mb-4">
+              Traversal, MoC, PF, Farming services.
+            </p>
+            <Link
+              href="/order?game=1"
+              className="text-sky-400 font-semibold hover:underline"
+            >
+              Order Now &rarr;
+            </Link>
+          </div>
+          {/* Card 2 */}
+          <div className="bg-zinc-800 border border-zinc-700 rounded-xl p-6 hover:border-sky-500 transition duration-300">
+            <div className="h-32 bg-zinc-700 rounded mb-4 flex items-center justify-center text-zinc-400">
+              Game Image
+            </div>
+            <h4 className="text-xl font-bold mb-2">Genshin Impact</h4>
+            <p className="text-zinc-400 text-sm mb-4">
+              Exploration, Abyss, Quest, Daily Login.
+            </p>
+            <Link
+              href="/order?game=2"
+              className="text-sky-400 font-semibold hover:underline"
+            >
+              Order Now &rarr;
+            </Link>
+          </div>
+          {/* Card 3 */}
+          <div className="bg-zinc-800 border border-zinc-700 rounded-xl p-6 hover:border-sky-500 transition duration-300">
+            <div className="h-32 bg-zinc-700 rounded mb-4 flex items-center justify-center text-zinc-400">
+              Game Image
+            </div>
+            <h4 className="text-xl font-bold mb-2">Zenless Zone Zero</h4>
+            <p className="text-zinc-400 text-sm mb-4">
+              Shiyu Defense, Farming, Story Progression.
+            </p>
+            <Link
+              href="/order?game=3"
+              className="text-sky-400 font-semibold hover:underline"
+            >
+              Order Now &rarr;
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-zinc-800 mt-16 py-8 text-center text-zinc-500">
+        <p>© 2026 Vache Noire Services. All rights reserved.</p>
+        <div className="mt-4 space-x-4">
+          <Link href="/terms" className="hover:text-white">
+            Terms & Conditions
+          </Link>
+          <span>|</span>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://wa.me/6281234567890"
             target="_blank"
-            rel="noopener noreferrer"
+            className="hover:text-white"
           >
-            Documentation
+            WhatsApp
           </a>
         </div>
-      </main>
-    </div>
+      </footer>
+    </main>
   );
 }

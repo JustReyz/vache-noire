@@ -1,0 +1,85 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // Vercel Postgres
+  url      = env("DATABASE_URL") // <--- This line MUST be here for v5/v6
+}
+
+model Game {
+  id          Int       @id @default(autoincrement())
+  name        String    @map("game_name")
+  description String?
+  services    Service[]
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("games")
+}
+
+model Service {
+  id             Int      @id @default(autoincrement()) @map("service_id")
+  gameId         Int      @map("game_id")
+  name           String   @map("service_name")
+  description    String?
+  startingPrice  Int      @map("starting_price")
+  game           Game     @relation(fields: [gameId], references: [id])
+  orders         Order[]
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("services")
+}
+
+model Customer {
+  id           Int           @id @default(autoincrement()) @map("customer_id")
+  name         String
+  contact      String        // WA / Discord
+  orders       Order[]
+  testimonials Testimonial[]
+  createdAt    DateTime      @default(now()) @map("created_at")
+
+  @@map("customers")
+}
+
+model Order {
+  id                 Int       @id @default(autoincrement()) @map("order_id")
+  customerId         Int       @map("customer_id")
+  serviceId          Int       @map("service_id")
+  targetDescription  String    @map("target_description")
+  notes              String?
+  deadline           DateTime
+  price              Int
+  status             String    @default("pending") // pending, in_progress, completed, cancelled
+  customer           Customer  @relation(fields: [customerId], references: [id])
+  service            Service   @relation(fields: [serviceId], references: [id])
+  payments           Payment[]
+  createdAt          DateTime  @default(now()) @map("created_at")
+
+  @@map("orders")
+}
+
+model Payment {
+  id            Int      @id @default(autoincrement()) @map("payment_id")
+  orderId       Int      @map("order_id")
+  amount        Int
+  method        String   // QRIS, Bank Jago, E-Wallet
+  status        String   // pending, paid, refunded
+  paymentDate   DateTime? @map("payment_date")
+  order         Order    @relation(fields: [orderId], references: [id])
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("payments")
+}
+
+model Testimonial {
+  id          Int      @id @default(autoincrement()) @map("testimonial_id")
+  customerId  Int      @map("customer_id")
+  rating      Int
+  review      String
+  customer    Customer @relation(fields: [customerId], references: [id])
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("testimonials")
+}
